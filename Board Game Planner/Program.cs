@@ -34,6 +34,11 @@ namespace Board_Game_Planner
 
             using (IServiceScope scope = app.Services.CreateScope())
             {
+                ApplicationDbContext db = scope.ServiceProvider
+                    .GetRequiredService<ApplicationDbContext>();
+
+                await db.Database.MigrateAsync();
+
                 IIdentitySeeder identitySeeder = scope.ServiceProvider
                     .GetRequiredService<IIdentitySeeder>();
 

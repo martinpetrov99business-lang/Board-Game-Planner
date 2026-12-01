@@ -40,21 +40,27 @@ These credentials are intended for local development and demonstration purposes 
 - `BoardGamePlanner.ViewModels` - View models and validation
 - `BoardGamePlanner.Common` - Shared constants and enums
 
-## Getting started
+## Getting Started
 
-**Requirements:** .NET 10 SDK and SQL Server (a local default instance).
+**Requirements:** .NET 10 SDK and SQL Server.
 
 1. Clone the repository.
-2. Check the connection string in `Board Game Planner/appsettings.json`. It uses `Server=.`; change it to `.\SQLEXPRESS` or `(localdb)\MSSQLLocalDB` if that matches your setup.
-3. Create the database. Either use the command line (install the tool once with `dotnet tool install --global dotnet-ef`):
-   ```
-   dotnet ef database update --project BoardGamePlanner.Data --startup-project "Board Game Planner"
-   ```
-   or, in Visual Studio, open the Package Manager Console, set the default project to `BoardGamePlanner.Data`, and run `Update-Database`.
+2. Make sure SQL Server is installed and running.
+3. Check the connection string in `Board Game Planner/appsettings.json`.
+   It uses `Server=.`; change it to `.\SQLEXPRESS` or
+   `(localdb)\MSSQLLocalDB` if that matches your setup.
 4. Run the app:
    ```
    dotnet run --project "Board Game Planner"
    ```
+
+### Database Setup
+
+- Database migrations are automatically applied on application startup.
+- The Administrator and User roles are automatically seeded.
+- A demo administrator account is automatically created.
+- Existing accounts without an assigned role automatically receive the User role.
+- All newly registered accounts receive the User role.
 
 The database is created with 4 venues and 7 games. There are no default accounts: register your own.
 
