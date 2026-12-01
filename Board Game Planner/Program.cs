@@ -3,6 +3,7 @@
 namespace Board_Game_Planner
 {
     using BoardGamePlanner.Data;
+    using BoardGamePlanner.Data.Seeding;
     using Microsoft.AspNetCore.Identity;
     using Microsoft.EntityFrameworkCore;
     using BoardGamePlanner.Services.Core;
@@ -10,7 +11,7 @@ namespace Board_Game_Planner
 
     public class Program
     {
-        public static void Main(string[] args)
+        public static async Task Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
 
@@ -26,8 +27,18 @@ namespace Board_Game_Planner
             builder.Services.AddControllersWithViews();
             builder.Services.AddScoped<IGameNightService, GameNightService>();
             builder.Services.AddScoped<IGameService, GameService>();
+            builder.Services.AddScoped<IIdentitySeeder, IdentitySeeder>();
 
             var app = builder.Build();
+
+            using (IServiceScope scope = app.Services.CreateScope())
+            {
+                IIdentitySeeder identitySeeder = scope.ServiceProvider
+                    .GetRequiredService<IIdentitySeeder>();
+
+                await identitySeeder.SeedRolesAsync();
+                await identitySeeder.SeedAdminUserAsync();
+            }
 
             // Configure the HTTP request pipeline.
             if (app.Environment.IsDevelopment())
@@ -55,7 +66,7 @@ namespace Board_Game_Planner
             app.MapRazorPages()
                .WithStaticAssets();
 
-            app.Run();
+            await app.RunAsync();
         }
     }
 }
