@@ -12,6 +12,18 @@ you know the hardest part: getting everyone to show up on the same date. This li
 - Join and leave game nights, up to the guest limit
 - Add your own games to the shared game list (only their creator can edit or delete them)
 
+## Demo Administrator Account
+
+The application automatically creates a demo administrator account on startup.
+
+- **Email:** admin@boardgameplanner.com
+- **Password:** Admin123!
+- **Role:** Administrator
+
+All newly registered users are automatically assigned the `User` role.
+
+These credentials are intended for local development and demonstration purposes only.
+
 ## Technologies
 
 - .NET 10, ASP.NET Core MVC
