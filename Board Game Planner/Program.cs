@@ -29,6 +29,7 @@ namespace Board_Game_Planner
             builder.Services.AddScoped<IGameService, GameService>();
             builder.Services.AddScoped<IIdentitySeeder, IdentitySeeder>();
 
+
             var app = builder.Build();
 
             using (IServiceScope scope = app.Services.CreateScope())
@@ -38,6 +39,7 @@ namespace Board_Game_Planner
 
                 await identitySeeder.SeedRolesAsync();
                 await identitySeeder.SeedAdminUserAsync();
+                await identitySeeder.SeedUserRolesAsync();
             }
 
             // Configure the HTTP request pipeline.

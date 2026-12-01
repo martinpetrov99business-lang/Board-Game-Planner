@@ -1,6 +1,7 @@
 ﻿using BoardGamePlanner.Common;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Configuration;
+using Microsoft.EntityFrameworkCore;
 
 namespace BoardGamePlanner.Data.Seeding
 {
@@ -86,6 +87,27 @@ namespace BoardGamePlanner.Data.Seeding
                 {
                     throw new InvalidOperationException(
                         "Failed to assign Administrator role.");
+                }
+            }
+        }
+        public async Task SeedUserRolesAsync()
+        {
+            List<IdentityUser> users = await userManager.Users.ToListAsync();
+
+            foreach (IdentityUser user in users)
+            {
+                IList<string> roles = await userManager.GetRolesAsync(user);
+
+                if (roles.Count == 0)
+                {
+                    IdentityResult result = await userManager.AddToRoleAsync(
+                        user, RoleConstants.UserRole);
+
+                    if (!result.Succeeded)
+                    {
+                        throw new InvalidOperationException(
+                            $"Failed to assign User role to {user.Email}.");
+                    }
                 }
             }
         }
