@@ -1,0 +1,59 @@
+﻿@model VenueDetailsViewModel
+
+@{
+    ViewData["Title"] = "Venue Details";
+}
+
+<h1>@Model.Name</h1>
+
+<dl class="row">
+    <dt class="col-sm-2">Address</dt>
+    <dd class="col-sm-10">@Model.Address</dd>
+
+    <dt class="col-sm-2">Capacity</dt>
+    <dd class="col-sm-10">@Model.Capacity</dd>
+</dl>
+
+<hr />
+
+<h3>Upcoming Game Nights</h3>
+
+@if (Model.UpcomingNights.Any())
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Date</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var gameNight in Model.UpcomingNights)
+            {
+                <tr>
+                    <td>@gameNight.Title</td>
+                    <td>@gameNight.Date.ToString("dd/MM/yyyy HH:mm")</td>
+                    <td>
+                        <a asp-area=""
+                           asp-controller="GameNights"
+                           asp-action="Details"
+                           asp-route-id="@gameNight.Id"
+                           class="btn btn-primary btn-sm">Details</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p class="text-muted">
+        There are no upcoming game nights at this venue.
+    </p>
+}
+
+<a asp-area=""
+   asp-controller="Venues"
+   asp-action="Index"
+   class="btn btn-secondary">Back to Venues</a>

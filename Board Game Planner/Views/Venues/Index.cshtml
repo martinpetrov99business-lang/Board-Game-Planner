@@ -1,0 +1,39 @@
+﻿@model IEnumerable<VenueIndexViewModel>
+
+@{
+    ViewData["Title"] = "Venues";
+}
+
+<h1>Venues</h1>
+
+<p>Explore venues and discover upcoming board game nights.</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Address</th>
+            <th>Capacity</th>
+            <th>Upcoming Game Nights</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var venue in Model)
+        {
+            <tr>
+                <td>@venue.Name</td>
+                <td>@venue.Address</td>
+                <td>@venue.Capacity</td>
+                <td>@venue.UpcomingNightsCount</td>
+                <td>
+                    <a asp-area=""
+                       asp-controller="Venues"
+                       asp-action="Details"
+                       asp-route-id="@venue.Id"
+                       class="btn btn-primary btn-sm">Details</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
