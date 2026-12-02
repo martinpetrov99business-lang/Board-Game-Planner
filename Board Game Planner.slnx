@@ -6,6 +6,9 @@
   <Folder Name="/Services/">
     <Project Path="BoardGamePlanner.Services.Core/BoardGamePlanner.Services.Core.csproj" Id="e0f2ea27-4ed9-428f-9a2e-97f74ca1775f" />
   </Folder>
+  <Folder Name="/Tests/">
+    <Project Path="BoardGamePlanner.Services.Tests/BoardGamePlanner.Services.Tests.csproj" Id="96c14d0c-5743-437f-92a8-b770c12874d7" />
+  </Folder>
   <Folder Name="/Web/">
     <Project Path="Board Game Planner/Board Game Planner.csproj" />
     <Project Path="BoardGamePlanner.ViewModels/BoardGamePlanner.ViewModels.csproj" Id="8293978a-d4cc-4a4e-a773-9068cda30965" />
