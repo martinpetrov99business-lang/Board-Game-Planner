@@ -1,0 +1,24 @@
+﻿@model VenueFormViewModel
+
+@{
+    ViewData["Title"] = "Create Venue";
+}
+
+<h1>Create Venue</h1>
+
+<form asp-area="Admin" asp-controller="Venues" asp-action="Create" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <partial name="_VenueForm" model="Model" />
+
+    <button type="submit" class="btn btn-primary">Create</button>
+
+    <a asp-area="Admin"
+       asp-controller="Venues"
+       asp-action="Index"
+       class="btn btn-secondary">Cancel</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

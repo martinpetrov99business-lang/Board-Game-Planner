@@ -17,10 +17,7 @@ namespace BoardGamePlanner.Services.Core
 
         public async Task<int> CreateAsync(VenueFormViewModel model)
         {
-            bool nameExists = await dbContext.Venues
-                .AnyAsync(v => v.Name == model.Name);
-
-            if (nameExists)
+            if (await NameExistsAsync(model.Name, 0))
             {
                 return 0;
             }
@@ -57,6 +54,18 @@ namespace BoardGamePlanner.Services.Core
             await dbContext.SaveChangesAsync();
 
             return true;
+        }
+        public async Task<bool> NameExistsAsync(string name, int id)
+        {
+            return await dbContext.Venues
+                .AnyAsync(v => v.Name == name && v.Id != id);
+        }
+
+        public async Task<bool> CanReduceCapacityAsync(int id, int capacity)
+        {
+            return !await dbContext.GameNights
+                .AnyAsync(g => g.VenueId == id
+                    && g.MaxGuests > capacity);
         }
 
         public async Task<IEnumerable<VenueIndexViewModel>> GetAllAsync()
@@ -136,19 +145,12 @@ namespace BoardGamePlanner.Services.Core
                 return false;
             }
 
-            bool nameExists = await dbContext.Venues
-                .AnyAsync(v => v.Name == model.Name && v.Id != model.Id);
-
-            if (nameExists)
+            if (await NameExistsAsync(model.Name, model.Id))
             {
                 return false;
             }
 
-            bool capacityTooSmall = await dbContext.GameNights
-                .AnyAsync(g => g.VenueId == model.Id
-                    && g.MaxGuests > model.Capacity);
-
-            if (capacityTooSmall)
+            if (!await CanReduceCapacityAsync(model.Id, model.Capacity))
             {
                 return false;
             }

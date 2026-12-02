@@ -2,6 +2,13 @@
     ViewData["Title"] = "Admin Dashboard";
 }
 
-<h1>Admin Dashboard</h1>
+<div class="text-center mt-5">
+    <h1>Admin Dashboard</h1>
 
-<p>Welcome to the administration panel.</p>
+    <p>Welcome to the administration panel.</p>
+
+    <a asp-area="Admin"
+       asp-controller="Venues"
+       asp-action="Index"
+       class="btn btn-primary">Manage Venues</a>
+</div>

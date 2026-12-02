@@ -10,6 +10,10 @@ namespace BoardGamePlanner.Services.Core.Contracts
 
         Task<VenueFormViewModel?> GetFormAsync(int id);
 
+        Task<bool> NameExistsAsync(string name, int id);
+
+        Task<bool> CanReduceCapacityAsync(int id, int capacity);
+
         Task<int> CreateAsync(VenueFormViewModel model);
 
         Task<bool> UpdateAsync(VenueFormViewModel model);
