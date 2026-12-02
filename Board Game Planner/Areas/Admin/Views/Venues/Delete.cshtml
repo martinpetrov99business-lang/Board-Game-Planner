@@ -21,8 +21,7 @@
     <dd class="col-sm-10">@Model.Capacity</dd>
 </dl>
 
-<form asp-area="Admin" asp-controller="Venues" asp-action="Delete" method="post">
-    <input type="hidden" asp-for="Id" />
+<form asp-area="Admin" asp-controller="Venues" asp-action="Delete" asp-route-id="@Model.Id" method="post">
 
     <button type="submit" class="btn btn-danger">Delete</button>
 

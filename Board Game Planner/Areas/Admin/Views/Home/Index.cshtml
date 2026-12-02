@@ -1,4 +1,6 @@
-﻿@{
+﻿@model DashboardViewModel
+
+@{
     ViewData["Title"] = "Admin Dashboard";
 }
 
@@ -6,6 +8,46 @@
     <h1>Admin Dashboard</h1>
 
     <p>Welcome to the administration panel.</p>
+
+    <div class="row g-3 my-4">
+
+        <div class="col-md-3">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Registered Users</h5>
+                    <h2 class="text-primary">@Model.UsersCount</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Game Nights</h5>
+                    <h2 class="text-success">@Model.GameNightsCount</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Board Games</h5>
+                    <h2 class="text-danger">@Model.GamesCount</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Venues</h5>
+                    <h2 class="text-warning">@Model.VenuesCount</h2>
+                </div>
+            </div>
+        </div>
+
+    </div>
 
     <a asp-area="Admin"
        asp-controller="Venues"

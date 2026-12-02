@@ -28,6 +28,7 @@ namespace Board_Game_Planner
             builder.Services.AddScoped<IGameNightService, GameNightService>();
             builder.Services.AddScoped<IGameService, GameService>();
             builder.Services.AddScoped<IVenueService, VenueService>();
+            builder.Services.AddScoped<IAdminDashboardService, AdminDashboardService>();
             builder.Services.AddScoped<IIdentitySeeder, IdentitySeeder>();
 
 
