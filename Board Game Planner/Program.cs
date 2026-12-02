@@ -13,10 +13,10 @@ namespace Board_Game_Planner
     {
         public static async Task Main(string[] args)
         {
-            var builder = WebApplication.CreateBuilder(args);
+            WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
 
-            // Add services to the container.
-            var connectionString = builder.Configuration.GetConnectionString("DefaultConnection") ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
+            
+            string connectionString = builder.Configuration.GetConnectionString("DefaultConnection") ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
             builder.Services.AddDbContext<ApplicationDbContext>(options =>
                 options.UseSqlServer(connectionString));
             builder.Services.AddDatabaseDeveloperPageExceptionFilter();
@@ -30,7 +30,7 @@ namespace Board_Game_Planner
             builder.Services.AddScoped<IIdentitySeeder, IdentitySeeder>();
 
 
-            var app = builder.Build();
+            WebApplication app = builder.Build();
 
             using (IServiceScope scope = app.Services.CreateScope())
             {
@@ -47,9 +47,10 @@ namespace Board_Game_Planner
                 await identitySeeder.SeedUserRolesAsync();
             }
 
-            // Configure the HTTP request pipeline.
+            
             if (app.Environment.IsDevelopment())
             {
+                app.UseDeveloperExceptionPage();
                 app.UseMigrationsEndPoint();
             }
             else
