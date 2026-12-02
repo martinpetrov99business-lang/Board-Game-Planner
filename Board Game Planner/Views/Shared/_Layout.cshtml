@@ -1,4 +1,5 @@
-﻿<!DOCTYPE html>
+﻿@using BoardGamePlanner.Common
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8" />
@@ -29,6 +30,17 @@
                         <li class="nav-item">
                             <a class="nav-link text-dark" asp-area="" asp-controller="GameNights" asp-action="Index">Game Nights</a>
                         </li>
+                        @if (User.IsInRole(RoleConstants.AdminRole))
+                        {
+                            <li class="nav-item">
+
+                                <a class="nav-link text-success"
+                                   class="nav-link text-success fw-bold"
+                                   asp-area="Admin"
+                                   asp-controller="Home"
+                                   asp-action="Index">Admin</a>
+                            </li>
+                        }
                         <li class="nav-item">
                             <a class="nav-link text-dark"
                                asp-area=""
