@@ -1,0 +1,63 @@
+﻿@model IEnumerable<AdminUserViewModel>
+
+@{
+    ViewData["Title"] = "Manage Users";
+}
+
+<h1>Manage Users</h1>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Email</th>
+            <th>Roles</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (AdminUserViewModel user in Model)
+        {
+            <tr>
+                <td>@user.Email</td>
+                <td>@string.Join(", ", user.Roles)</td>
+                <td>
+                    @if (user.IsAdmin)
+                    {
+                        <form asp-area="Admin"
+                              asp-controller="Users"
+                              asp-action="Demote"
+                              asp-route-id="@user.Id"
+                              method="post">
+
+                            <button type="submit"
+                                    class="btn btn-warning btn-sm">
+                                Demote
+                            </button>
+                        </form>
+                    }
+                    else
+                    {
+                        <form asp-area="Admin"
+                              asp-controller="Users"
+                              asp-action="Promote"
+                              asp-route-id="@user.Id"
+                              method="post">
+
+                            <button type="submit"
+                                    class="btn btn-success btn-sm">
+                                Promote
+                            </button>
+                        </form>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a asp-area="Admin"
+   asp-controller="Home"
+   asp-action="Index"
+   class="btn btn-secondary">
+    Back to Dashboard
+</a>
