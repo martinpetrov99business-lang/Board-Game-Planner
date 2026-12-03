@@ -1,0 +1,56 @@
+﻿@model IEnumerable<AdminGameViewModel>
+
+@{
+    ViewData["Title"] = "Manage Games";
+}
+
+<h1>Manage Games</h1>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Creator</th>
+            <th>Players</th>
+            <th>Complexity</th>
+            <th>Used in Game Nights</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (AdminGameViewModel game in Model)
+        {
+            <tr>
+                <td>@game.Title</td>
+                <td>@(game.CreatorName ?? "Seeded")</td>
+                <td>@game.MinPlayers - @game.MaxPlayers</td>
+                <td>@game.Complexity</td>
+                <td>@game.UsedInNightsCount</td>
+                <td>
+                    <a asp-area="Admin"
+                       asp-controller="Games"
+                       asp-action="Edit"
+                       asp-route-id="@game.Id"
+                       class="btn btn-warning btn-sm">
+                        Edit
+                    </a>
+
+                    <a asp-area="Admin"
+                       asp-controller="Games"
+                       asp-action="Delete"
+                       asp-route-id="@game.Id"
+                       class="btn btn-danger btn-sm">
+                        Delete
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a asp-area="Admin"
+   asp-controller="Home"
+   asp-action="Index"
+   class="btn btn-secondary">
+    Back to Dashboard
+</a>
