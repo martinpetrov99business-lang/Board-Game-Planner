@@ -1,0 +1,48 @@
+﻿@model IEnumerable<AdminGameNightViewModel>
+
+@{
+    ViewData["Title"] = "Manage Game Nights";
+}
+
+<h1>Manage Game Nights</h1>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Date</th>
+            <th>Venue</th>
+            <th>Creator</th>
+            <th>Guests</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (AdminGameNightViewModel gameNight in Model)
+        {
+            <tr>
+                <td>@gameNight.Title</td>
+                <td>@gameNight.Date.ToString("dd/MM/yyyy HH:mm")</td>
+                <td>@gameNight.VenueName</td>
+                <td>@gameNight.CreatorName</td>
+                <td>@gameNight.SignedUpCount / @gameNight.MaxGuests</td>
+                <td>
+                    <a asp-area="Admin"
+                       asp-controller="GameNights"
+                       asp-action="Delete"
+                       asp-route-id="@gameNight.Id"
+                       class="btn btn-danger btn-sm">
+                        Delete
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a asp-area="Admin"
+   asp-controller="Home"
+   asp-action="Index"
+   class="btn btn-secondary">
+    Back to Dashboard
+</a>
