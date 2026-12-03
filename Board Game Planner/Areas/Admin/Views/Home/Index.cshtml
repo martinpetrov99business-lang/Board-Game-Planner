@@ -49,8 +49,27 @@
 
     </div>
 
-    <a asp-area="Admin"
-       asp-controller="Venues"
-       asp-action="Index"
-       class="btn btn-primary">Manage Venues</a>
+    <<div class="d-flex justify-content-center flex-wrap gap-3 mt-4">
+
+        <a asp-area="Admin"
+           asp-controller="Venues"
+           asp-action="Index"
+           class="btn btn-primary">Manage Venues</a>
+
+        <a asp-area="Admin"
+           asp-controller="Games"
+           asp-action="Index"
+           class="btn btn-primary">Manage Games</a>
+
+        <a asp-area="Admin"
+           asp-controller="GameNights"
+           asp-action="Index"
+           class="btn btn-primary">Manage Game Nights</a>
+
+        <a asp-area="Admin"
+           asp-controller="Users"
+           asp-action="Index"
+           class="btn btn-primary">Manage Users</a>
+
+    </div>
 </div>
