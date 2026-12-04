@@ -1,5 +1,4 @@
-﻿using BoardGamePlanner.ViewModels.Shared;
-using BoardGamePlanner.Services.Core.Contracts;
+﻿using BoardGamePlanner.Services.Core.Contracts;
 using BoardGamePlanner.ViewModels.GameNights;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
