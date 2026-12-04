@@ -1,8 +1,9 @@
-﻿using BoardGamePlanner.Data;
+﻿using BoardGamePlanner.Common;
+using BoardGamePlanner.Data;
 using BoardGamePlanner.Data.Models;
 using BoardGamePlanner.Services.Core;
 using BoardGamePlanner.ViewModels.Games;
-using BoardGamePlanner.Common;
+using BoardGamePlanner.ViewModels.Shared;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Xunit;
@@ -11,6 +12,7 @@ namespace BoardGamePlanner.Services.Tests
 {
     public class AdminGameServiceTests
     {
+       
         private ApplicationDbContext CreateDbContext()
         {
             DbContextOptions<ApplicationDbContext> options =
@@ -20,6 +22,8 @@ namespace BoardGamePlanner.Services.Tests
 
             return new ApplicationDbContext(options);
         }
+
+        // Tests whether an administrator can successfully delete an unused game.
         [Fact]
         public async Task DeleteAsync_ShouldDeleteUnusedGame()
         {
@@ -46,6 +50,8 @@ namespace BoardGamePlanner.Services.Tests
             Assert.Null(await service.GetFormAsync(game.Id));
             Assert.Equal(0, await dbContext.Games.CountAsync());
         }
+
+        // Tests whether deleting a game associated with a game night is prevented.
         [Fact]
         public async Task DeleteAsync_ShouldRejectGameInUse()
         {
@@ -111,6 +117,7 @@ namespace BoardGamePlanner.Services.Tests
             Assert.Equal(1, await dbContext.GameNightGames.CountAsync());
         }
 
+        // Tests whether a game's details can be updated without changing its original creator.
         [Fact]
         public async Task UpdateAsync_ShouldUpdateGameWithoutChangingCreator()
         {
@@ -169,6 +176,67 @@ namespace BoardGamePlanner.Services.Tests
 
             Assert.Equal(user.Id, updatedGame.CreatorId);
         }
+
+        // Tests whether games are correctly paginated with the expected ordering, counts and navigation properties.
+        [Fact]
+        public async Task GetAllAsync_ShouldReturnCorrectPagedGames()
+        {
+            using ApplicationDbContext dbContext = CreateDbContext();
+
+            GameService service = new GameService(dbContext);
+
+            for (int i = 1; i <= 8; i++)
+            {
+                Game game = new Game
+                {
+                    Title = $"Board Game {i}",
+                    Description = "A game used for unit testing.",
+                    MinPlayers = 2,
+                    MaxPlayers = 4,
+                    PlayTimeMinutes = 60,
+                    Complexity = Complexity.Medium
+                };
+
+                await dbContext.Games.AddAsync(game);
+            }
+
+            await dbContext.SaveChangesAsync();
+
+            GameQueryModel query = new GameQueryModel
+            {
+                Page = 1
+            };
+
+            PagedResult<GameIndexViewModel> firstPage =
+                await service.GetAllAsync(query, null);
+
+            query.Page = 2;
+
+            PagedResult<GameIndexViewModel> secondPage =
+                await service.GetAllAsync(query, null);
+
+            Assert.Equal(8, firstPage.TotalCount);
+            Assert.Equal(8, secondPage.TotalCount);
+
+            Assert.Equal(6, firstPage.Items.Count);
+            Assert.Equal(2, secondPage.Items.Count);
+
+            Assert.Equal(2, firstPage.TotalPages);
+            Assert.Equal(2, secondPage.TotalPages);
+
+            Assert.Equal(1, firstPage.Page);
+            Assert.Equal(2, secondPage.Page);
+
+            Assert.Equal("Board Game 1", firstPage.Items[0].Title);
+            Assert.Equal("Board Game 7", secondPage.Items[0].Title);
+
+            Assert.False(firstPage.HasPrevious);
+            Assert.True(firstPage.HasNext);
+
+            Assert.True(secondPage.HasPrevious);
+            Assert.False(secondPage.HasNext);
+        }
+
 
 
     }

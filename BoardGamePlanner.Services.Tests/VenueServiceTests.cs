@@ -10,6 +10,7 @@ namespace BoardGamePlanner.Services.Tests
 {
     public class VenueServiceTests
     {
+        
         private ApplicationDbContext CreateDbContext()
         {
             DbContextOptions<ApplicationDbContext> options =
@@ -20,6 +21,7 @@ namespace BoardGamePlanner.Services.Tests
             return new ApplicationDbContext(options);
         }
 
+        // Tests whether a venue is created successfully with the correct details.
         [Fact]
         public async Task CreateAsync_ShouldCreateVenueSuccessfully()
         {
@@ -43,6 +45,7 @@ namespace BoardGamePlanner.Services.Tests
             Assert.Equal(model.Capacity, venue.Capacity);
         }
 
+        // Tests whether creating a venue with an existing name is rejected.
         [Fact]
         public async Task CreateAsync_ShouldRejectDuplicateVenueName()
         {
@@ -71,6 +74,7 @@ namespace BoardGamePlanner.Services.Tests
             Assert.Equal(1, await dbContext.Venues.CountAsync());
         }
 
+        // Tests whether a venue that is not used by any game night can be deleted.
         [Fact]
         public async Task DeleteAsync_ShouldDeleteUnusedVenue()
         {
@@ -93,6 +97,7 @@ namespace BoardGamePlanner.Services.Tests
             Assert.Equal(0, await dbContext.Venues.CountAsync());
         }
 
+        // Tests whether deleting a venue used by a game night is prevented.
         [Fact]
         public async Task DeleteAsync_ShouldRejectVenueInUse()
         {

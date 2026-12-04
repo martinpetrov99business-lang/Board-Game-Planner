@@ -38,6 +38,7 @@ namespace BoardGamePlanner.Services.Tests
             return services.BuildServiceProvider();
         }
 
+        // Creates the administrator and user roles required by the tests.
         private async Task SeedRolesAsync(RoleManager<IdentityRole> roleManager)
         {
             IdentityResult adminResult = await roleManager.CreateAsync(
@@ -50,6 +51,7 @@ namespace BoardGamePlanner.Services.Tests
             Assert.True(userResult.Succeeded);
         }
 
+        // Creates a test user and assigns the specified roles.
         private async Task<IdentityUser> CreateUserAsync(
     UserManager<IdentityUser> userManager,
     string email,
@@ -77,6 +79,7 @@ namespace BoardGamePlanner.Services.Tests
             return user;
         }
 
+        // Tests whether promoting a user adds the administrator role while preserving the user role.
         [Fact]
         public async Task PromoteAsync_ShouldAddAdminRoleAndPreserveUserRole()
         {
@@ -110,6 +113,7 @@ namespace BoardGamePlanner.Services.Tests
                 user, RoleConstants.UserRole));
         }
 
+        // Tests whether demoting an administrator removes the administrator role while preserving the user role.
         [Fact]
         public async Task DemoteAsync_ShouldRemoveAdminRoleAndPreserveUserRole()
         {
@@ -152,6 +156,7 @@ namespace BoardGamePlanner.Services.Tests
                 admin, RoleConstants.AdminRole));
         }
 
+        // Tests whether an administrator is prevented from removing their own administrator rights.
         [Fact]
         public async Task DemoteAsync_ShouldRejectSelfDemotion()
         {
@@ -193,6 +198,7 @@ namespace BoardGamePlanner.Services.Tests
                 admin, RoleConstants.UserRole));
         }
 
+        // Tests whether demoting the seeded administrator is prevented.
         [Fact]
         public async Task DemoteAsync_ShouldRejectSeededAdministratorDemotion()
         {
@@ -235,6 +241,7 @@ namespace BoardGamePlanner.Services.Tests
                 otherAdmin, RoleConstants.AdminRole));
         }
 
+        // Tests whether demoting the last remaining administrator is prevented.
         [Fact]
         public async Task DemoteAsync_ShouldRejectLastAdministratorDemotion()
         {
