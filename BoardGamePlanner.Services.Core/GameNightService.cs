@@ -3,6 +3,8 @@ using BoardGamePlanner.Data.Models;
 using BoardGamePlanner.Services.Core.Contracts;
 using BoardGamePlanner.ViewModels.GameNights;
 using Microsoft.EntityFrameworkCore;
+using BoardGamePlanner.Common;
+using BoardGamePlanner.ViewModels.Shared;
 
 
 namespace BoardGamePlanner.Services.Core
@@ -30,11 +32,44 @@ namespace BoardGamePlanner.Services.Core
 
             return maxGuests <= capacity.Value;
         }
-        public async Task<IEnumerable<GameNightIndexViewModel>> GetAllAsync(string? userId)
+        public async Task<PagedResult<GameNightIndexViewModel>> GetAllAsync(
+    GameNightQueryModel query, string? userId)
         {
-            return await dbContext.GameNights
-                .AsNoTracking()
+            IQueryable<GameNight> gameNights = dbContext.GameNights
+                .AsNoTracking();
+
+            if (!string.IsNullOrWhiteSpace(query.Search))
+            {
+                string search = query.Search.Trim();
+
+                gameNights = gameNights.Where(g => g.Title.Contains(search));
+            }
+
+            if (query.VenueId.HasValue)
+            {
+                gameNights = gameNights.Where(g => g.VenueId == query.VenueId.Value);
+            }
+
+            if (query.OnlyUpcoming)
+            {
+                DateTime now = DateTime.Now;
+
+                gameNights = gameNights.Where(g => g.Date >= now);
+            }
+
+            int totalCount = await gameNights.CountAsync();
+
+            int pageSize = PagingConstants.PageSize;
+
+            int totalPages = (int)Math.Ceiling(totalCount / (double)pageSize);
+
+            int page = Math.Clamp(query.Page, 1, Math.Max(1, totalPages));
+
+            List<GameNightIndexViewModel> items = await gameNights
                 .OrderBy(g => g.Date)
+                .ThenBy(g => g.Id)
+                .Skip((page - 1) * pageSize)
+                .Take(pageSize)
                 .Select(g => new GameNightIndexViewModel
                 {
                     Id = g.Id,
@@ -43,11 +78,19 @@ namespace BoardGamePlanner.Services.Core
                     VenueName = g.Venue.Name,
                     MaxGuests = g.MaxGuests,
                     SignedUpCount = g.Signups.Count,
-                     IsJoined = userId != null &&
-               g.Signups.Any(s => s.UserId == userId),
-               IsCreator = userId != null && g.CreatorId == userId
+                    IsJoined = userId != null &&
+                        g.Signups.Any(s => s.UserId == userId),
+                    IsCreator = userId != null && g.CreatorId == userId
                 })
                 .ToListAsync();
+
+            return new PagedResult<GameNightIndexViewModel>
+            {
+                Items = items,
+                Page = page,
+                PageSize = pageSize,
+                TotalCount = totalCount
+            };
         }
 
         public async Task<GameNightDetailsViewModel?> GetDetailsAsync(int id, string? userId)
@@ -303,6 +346,11 @@ namespace BoardGamePlanner.Services.Core
         public async Task<bool> IsCreatorAsync(int gameNightId, string userId)
         {
             return await dbContext.GameNights.AnyAsync(g => g.Id == gameNightId && g.CreatorId == userId);
+        }
+
+        public async Task<IEnumerable<VenueOptionViewModel>> GetVenueOptionsAsync()
+        {
+            return await GetVenuesAsync();
         }
 
     }

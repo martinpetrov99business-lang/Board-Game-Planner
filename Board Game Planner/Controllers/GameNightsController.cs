@@ -1,4 +1,4 @@
-﻿
+﻿using BoardGamePlanner.ViewModels.Shared;
 using BoardGamePlanner.Services.Core.Contracts;
 using BoardGamePlanner.ViewModels.GameNights;
 using Microsoft.AspNetCore.Authorization;
@@ -18,9 +18,15 @@ namespace Board_Game_Planner.Controllers
         }
 
         [AllowAnonymous]
-        public async Task<IActionResult> Index()
+        [HttpGet]
+        public async Task<IActionResult> Index([FromQuery] GameNightQueryModel query)
         {
-            var model = await gameNightService.GetAllAsync(GetUserId());
+            GameNightListViewModel model = new GameNightListViewModel
+            {
+                Results = await gameNightService.GetAllAsync(query, GetUserId()),
+                Query = query,
+                Venues = await gameNightService.GetVenueOptionsAsync()
+            };
 
             return View(model);
         }

@@ -1,11 +1,12 @@
-﻿
+﻿using BoardGamePlanner.ViewModels.Shared;
 using BoardGamePlanner.ViewModels.GameNights;
 
 namespace BoardGamePlanner.Services.Core.Contracts
 {
     public interface IGameNightService
     {
-        Task<IEnumerable<GameNightIndexViewModel>> GetAllAsync(string? userId);
+        Task<PagedResult<GameNightIndexViewModel>> GetAllAsync(
+        GameNightQueryModel query, string? userId);
 
         Task<GameNightDetailsViewModel?> GetDetailsAsync(int id, string? userId);
 
@@ -29,6 +30,8 @@ namespace BoardGamePlanner.Services.Core.Contracts
 
         Task<int> GetSignupCountAsync(int gameNightId);
 
-        Task<IEnumerable<string>> GetGamesNeedingMorePlayersAsync( IEnumerable<int> gameIds, int maxGuests);
+        Task<IEnumerable<VenueOptionViewModel>> GetVenueOptionsAsync();
+
+        Task<IEnumerable<string>> GetGamesNeedingMorePlayersAsync(IEnumerable<int> gameIds, int maxGuests);
     }
 }
