@@ -16,9 +16,14 @@ namespace Board_Game_Planner.Controllers
             this.gameService = gameService;
         }
         [AllowAnonymous]
-        public async Task<IActionResult> Index()
+        [HttpGet]
+        public async Task<IActionResult> Index([FromQuery] GameQueryModel query)
         {
-            var model = await gameService.GetAllAsync(GetUserId());
+            GameListViewModel model = new GameListViewModel
+            {
+                Results = await gameService.GetAllAsync(query, GetUserId()),
+                Query = query
+            };
 
             return View(model);
         }

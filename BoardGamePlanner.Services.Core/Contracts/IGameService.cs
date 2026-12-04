@@ -1,11 +1,11 @@
-﻿
+﻿using BoardGamePlanner.ViewModels.Shared;
 using BoardGamePlanner.ViewModels.Games;
 
 namespace BoardGamePlanner.Services.Core.Contracts
 {
     public interface IGameService
     {
-        Task<IEnumerable<GameIndexViewModel>> GetAllAsync(string? userId);
+        Task<PagedResult<GameIndexViewModel>> GetAllAsync(GameQueryModel query, string? userId);
         Task<GameDetailsViewModel?> GetDetailsAsync(int id, string? userId);
 
         Task<GameFormViewModel?> GetFormAsync(int id);

@@ -1,4 +1,5 @@
-﻿
+﻿using BoardGamePlanner.ViewModels.Shared;
+using BoardGamePlanner.Common;
 using BoardGamePlanner.Data;
 using BoardGamePlanner.Data.Models;
 using BoardGamePlanner.Services.Core.Contracts;
@@ -16,11 +17,45 @@ namespace BoardGamePlanner.Services.Core
             this.dbContext = dbContext;
         }
 
-        public async Task<IEnumerable<GameIndexViewModel>> GetAllAsync(string? userId)
+        public async Task<PagedResult<GameIndexViewModel>> GetAllAsync(
+     GameQueryModel query, string? userId)
         {
-            return await dbContext.Games
-                .AsNoTracking()
+            IQueryable<Game> games = dbContext.Games
+                .AsNoTracking();
+
+            if (!string.IsNullOrWhiteSpace(query.Search))
+            {
+                string search = query.Search.Trim();
+
+                games = games.Where(g => g.Title.Contains(search));
+            }
+
+            if (query.Complexity.HasValue)
+            {
+                games = games.Where(g => g.Complexity == query.Complexity.Value);
+            }
+
+            if (query.Players.HasValue)
+            {
+                int players = query.Players.Value;
+
+                games = games.Where(g => g.MinPlayers <= players &&
+                                         g.MaxPlayers >= players);
+            }
+
+            int totalCount = await games.CountAsync();
+
+            int pageSize = PagingConstants.PageSize;
+
+            int totalPages = (int)Math.Ceiling(totalCount / (double)pageSize);
+
+            int page = Math.Clamp(query.Page, 1, Math.Max(1, totalPages));
+
+            List<GameIndexViewModel> items = await games
                 .OrderBy(g => g.Title)
+                .ThenBy(g => g.Id)
+                .Skip((page - 1) * pageSize)
+                .Take(pageSize)
                 .Select(g => new GameIndexViewModel
                 {
                     Id = g.Id,
@@ -32,6 +67,14 @@ namespace BoardGamePlanner.Services.Core
                     IsCreator = userId != null && g.CreatorId == userId
                 })
                 .ToListAsync();
+
+            return new PagedResult<GameIndexViewModel>
+            {
+                Items = items,
+                Page = page,
+                PageSize = pageSize,
+                TotalCount = totalCount
+            };
         }
 
         public async Task<GameDetailsViewModel?> GetDetailsAsync(int id, string? userId)

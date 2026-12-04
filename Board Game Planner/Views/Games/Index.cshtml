@@ -1,4 +1,5 @@
-﻿@model IEnumerable<GameIndexViewModel>
+﻿@model GameListViewModel
+@using BoardGamePlanner.Common
 
 @{
     ViewData["Title"] = "Games";
@@ -15,9 +16,61 @@
     </p>
 }
 
-@if (!Model.Any())
+<form asp-action="Index" method="get" class="mb-4">
+    <div class="row g-3">
+        <div class="col-md-4">
+            <label for="Search" class="form-label">Search</label>
+            <input type="text"
+                   id="Search"
+                   name="Search"
+                   value="@Model.Query.Search"
+                   class="form-control"
+                   placeholder="Search by title..." />
+        </div>
+
+        <div class="col-md-4">
+            <label for="Complexity" class="form-label">Complexity</label>
+            <select id="Complexity"
+                    name="Complexity"
+                    class="form-select">
+                <option value="">Any complexity</option>
+
+                @foreach (Complexity complexity in Enum.GetValues<Complexity>())
+                {
+                    <option value="@complexity"
+                            selected="@(Model.Query.Complexity == complexity)">
+                        @complexity
+                    </option>
+                }
+            </select>
+        </div>
+
+        <div class="col-md-4">
+            <label for="Players" class="form-label">Players</label>
+            <input type="number"
+                   id="Players"
+                   name="Players"
+                   value="@Model.Query.Players"
+                   min="1"
+                   class="form-control"
+                   placeholder="Number of players..." />
+        </div>
+    </div>
+
+    <div class="mt-3">
+        <button type="submit" class="btn btn-primary">
+            Search
+        </button>
+
+        <a asp-action="Index" class="btn btn-secondary">
+            Clear
+        </a>
+    </div>
+</form>
+
+@if (!Model.Results.Items.Any())
 {
-    <p>No games yet.</p>
+    <p>No games found.</p>
 }
 
 <table class="table table-striped">
@@ -31,7 +84,7 @@
         </tr>
     </thead>
     <tbody>
-        @foreach (var game in Model)
+        @foreach (GameIndexViewModel game in Model.Results.Items)
         {
             <tr>
                 <td>@game.Title</td>
@@ -64,3 +117,34 @@
         }
     </tbody>
 </table>
+
+@{
+    Dictionary<string, string> routeValues =
+        new Dictionary<string, string>();
+
+    if (!string.IsNullOrWhiteSpace(Model.Query.Search))
+    {
+        routeValues["Search"] = Model.Query.Search;
+    }
+
+    if (Model.Query.Complexity.HasValue)
+    {
+        routeValues["Complexity"] = Model.Query.Complexity.Value.ToString();
+    }
+
+    if (Model.Query.Players.HasValue)
+    {
+        routeValues["Players"] = Model.Query.Players.Value.ToString();
+    }
+
+    PagerViewModel pager = new PagerViewModel
+    {
+        CurrentPage = Model.Results.Page,
+        TotalPages = Model.Results.TotalPages,
+        Controller = "Games",
+        Action = "Index",
+        RouteValues = routeValues
+    };
+}
+
+<partial name="_Pager" model="pager" />
