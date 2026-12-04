@@ -1,4 +1,4 @@
-﻿@model IEnumerable<GameNightIndexViewModel>
+﻿@model GameNightListViewModel
 
 @{
     ViewData["Title"] = "Game Nights";
@@ -15,7 +15,61 @@
     </p>
 }
 
-@if (!Model.Any())
+<form asp-action="Index" method="get" class="mb-4">
+    <div class="row g-3">
+        <div class="col-md-4">
+            <label for="Search" class="form-label">Search</label>
+            <input type="text"
+                   id="Search"
+                   name="Search"
+                   value="@Model.Query.Search"
+                   class="form-control"
+                   placeholder="Search by title..." />
+        </div>
+
+        <div class="col-md-4">
+            <label for="VenueId" class="form-label">Venue</label>
+            <select id="VenueId" name="VenueId" class="form-select">
+                <option value="">All venues</option>
+
+                @foreach (VenueOptionViewModel venue in Model.Venues)
+                {
+                    <option value="@venue.Id"
+                            selected="@(Model.Query.VenueId == venue.Id)">
+                        @venue.Name
+                    </option>
+                }
+            </select>
+        </div>
+
+        <div class="col-md-4 d-flex align-items-end">
+            <div class="form-check mb-2">
+                <input type="checkbox"
+                       id="OnlyUpcoming"
+                       name="OnlyUpcoming"
+                       value="true"
+                       checked="@Model.Query.OnlyUpcoming"
+                       class="form-check-input" />
+
+                <label for="OnlyUpcoming" class="form-check-label">
+                    Only upcoming
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-3">
+        <button type="submit" class="btn btn-primary">
+            Search
+        </button>
+
+        <a asp-action="Index" class="btn btn-secondary">
+            Clear
+        </a>
+    </div>
+</form>
+
+@if (!Model.Results.Items.Any())
 {
     <p>No game nights yet.</p>
 }
@@ -31,7 +85,7 @@
         </tr>
     </thead>
     <tbody>
-        @foreach (var gameNight in Model)
+        @foreach (GameNightIndexViewModel gameNight in Model.Results.Items)
         {
             <tr>
                 <td>@gameNight.Title</td>
