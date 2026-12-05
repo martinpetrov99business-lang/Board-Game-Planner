@@ -1,4 +1,4 @@
-﻿
+﻿using BoardGamePlanner.ViewModels.Reviews;
 using BoardGamePlanner.Common;
 
 
@@ -23,5 +23,7 @@ namespace BoardGamePlanner.ViewModels.Games
         public string? ImageUrl { get; set; }
 
         public bool IsCreator { get; set; }
+
+        public ReviewListViewModel Reviews { get; set; } = new ReviewListViewModel();
     }
 }

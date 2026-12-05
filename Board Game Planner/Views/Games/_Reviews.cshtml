@@ -1,0 +1,135 @@
+﻿@model BoardGamePlanner.ViewModels.Games.GameDetailsViewModel
+
+<hr />
+
+<h3>Game Reviews</h3>
+
+@if (Model.Reviews.Count > 0)
+{
+    <div class="mb-3">
+        <h5>
+            Average rating:
+            <span class="text-warning">
+                ★ @Model.Reviews.AverageRating.ToString("F1") / 5
+            </span>
+        </h5>
+
+        <p class="text-muted">
+            Total reviews: @Model.Reviews.Count
+        </p>
+    </div>
+
+    @foreach (var review in Model.Reviews.Reviews)
+    {
+        <div class="card mb-3 shadow-sm">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <h5>@review.UserName</h5>
+
+                    <small class="text-muted">
+                        @review.CreatedOn.ToString("dd MMM yyyy")
+                    </small>
+                </div>
+
+                <p class="text-warning">
+                    @(new string('★', review.Rating))@(new string('☆', 5 - review.Rating))
+                </p>
+
+                @if (!string.IsNullOrWhiteSpace(review.Comment))
+                {
+                    <p>@review.Comment</p>
+                }
+
+                @if (review.CanDelete)
+                {
+                    <form asp-area=""
+                          asp-controller="Reviews"
+                          asp-action="Delete"
+                          asp-route-id="@review.Id"
+                          asp-route-gameId="@Model.Id"
+                          method="post">
+
+                        <button type="submit"
+                                class="btn btn-danger btn-sm">
+                            Delete Review
+                        </button>
+                    </form>
+                }
+            </div>
+        </div>
+    }
+}
+else
+{
+    <p class="text-muted">
+        No reviews yet. Be the first to review this game!
+    </p>
+}
+
+@if (User.Identity?.IsAuthenticated == true)
+{
+    @if (!Model.Reviews.HasReviewed)
+    {
+        <div class="card mt-4 shadow-sm">
+            <div class="card-body">
+                <h5>Write a Review</h5>
+
+                <form asp-area=""
+                      asp-controller="Reviews"
+                      asp-action="Create"
+                      method="post">
+
+                    <input type="hidden"
+                           name="GameId"
+                           value="@Model.Id" />
+
+                    <div class="mb-3">
+                        <label for="Rating" class="form-label">
+                            Rating
+                        </label>
+
+                        <select id="Rating"
+                                name="Rating"
+                                class="form-select"
+                                required>
+                            <option value="">Select a rating</option>
+                            <option value="5">5 - Excellent</option>
+                            <option value="4">4 - Very Good</option>
+                            <option value="3">3 - Good</option>
+                            <option value="2">2 - Fair</option>
+                            <option value="1">1 - Poor</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="Comment" class="form-label">
+                            Comment (optional)
+                        </label>
+
+                        <textarea id="Comment"
+                                  name="Comment"
+                                  class="form-control"
+                                  rows="3"
+                                  maxlength="500"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+                        Submit Review
+                    </button>
+                </form>
+            </div>
+        </div>
+    }
+    else
+    {
+        <p class="text-muted mt-3">
+            You have already reviewed this game.
+        </p>
+    }
+}
+else
+{
+    <p class="text-muted mt-3">
+        Log in to write a review.
+    </p>
+}

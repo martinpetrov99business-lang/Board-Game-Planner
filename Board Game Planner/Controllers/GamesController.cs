@@ -1,6 +1,7 @@
 ﻿using BoardGamePlanner.Services.Core.Contracts;
 using BoardGamePlanner.ViewModels.Games;
 using Microsoft.AspNetCore.Authorization;
+using BoardGamePlanner.Common;
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
 
@@ -10,11 +11,16 @@ namespace Board_Game_Planner.Controllers
     public class GamesController : Controller
     {
         private readonly IGameService gameService;
+        private readonly IReviewService reviewService;
 
-        public GamesController(IGameService gameService)
+        public GamesController(
+            IGameService gameService,
+            IReviewService reviewService)
         {
             this.gameService = gameService;
+            this.reviewService = reviewService;
         }
+
         [AllowAnonymous]
         [HttpGet]
         public async Task<IActionResult> Index([FromQuery] GameQueryModel query)
@@ -29,17 +35,27 @@ namespace Board_Game_Planner.Controllers
         }
 
         [AllowAnonymous]
+        [HttpGet]
         public async Task<IActionResult> Details(int id)
         {
-            var model = await gameService.GetDetailsAsync(id, GetUserId());
+            string? userId = GetUserId();
+
+            GameDetailsViewModel? model =
+                await gameService.GetDetailsAsync(id, userId);
 
             if (model == null)
             {
                 return NotFound();
             }
 
+            bool isAdmin = User.IsInRole(RoleConstants.AdminRole);
+
+            model.Reviews = await reviewService.GetForGameAsync(
+                id, userId, isAdmin);
+
             return View(model);
         }
+
         [HttpGet]
         public IActionResult Create()
         {
