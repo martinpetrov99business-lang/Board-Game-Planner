@@ -22,6 +22,8 @@ namespace BoardGamePlanner.Data
 
         public DbSet<GameNightSignup> GameNightSignups { get; set; } = null!;
 
+        public DbSet<GameReview> GameReviews { get; set; } = null!;
+
         protected override void OnModelCreating(ModelBuilder builder)
         {
             base.OnModelCreating(builder);
@@ -78,6 +80,26 @@ namespace BoardGamePlanner.Data
                    .WithMany()
                    .HasForeignKey(g => g.CreatorId)
                    .OnDelete(DeleteBehavior.Restrict);
+
+            builder.Entity<GameReview>(e =>
+            {
+                e.HasIndex(r => new { r.GameId, r.UserId })
+                    .IsUnique();
+
+                e.HasOne(r => r.Game)
+                    .WithMany(g => g.Reviews)
+                    .HasForeignKey(r => r.GameId)
+                    .OnDelete(DeleteBehavior.Cascade);
+
+                e.HasOne(r => r.User)
+                    .WithMany()
+                    .HasForeignKey(r => r.UserId)
+                    .OnDelete(DeleteBehavior.Cascade);
+
+                e.ToTable(t => t.HasCheckConstraint(
+                    "CK_GameReview_Rating",
+                    "[Rating] >= 1 AND [Rating] <= 5"));
+            });
 
 
             builder.Entity<Venue>().HasData(

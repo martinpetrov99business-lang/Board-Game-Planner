@@ -209,6 +209,44 @@ namespace BoardGamePlanner.Data.Migrations
                     b.ToTable("GameNightSignups");
                 });
 
+            modelBuilder.Entity("BoardGamePlanner.Data.Models.GameReview", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Comment")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<DateTime>("CreatedOn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("GameId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Rating")
+                        .HasColumnType("int");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId");
+
+                    b.HasIndex("GameId", "UserId")
+                        .IsUnique();
+
+                    b.ToTable("GameReviews", t =>
+                        {
+                            t.HasCheckConstraint("CK_GameReview_Rating", "[Rating] >= 1 AND [Rating] <= 5");
+                        });
+                });
+
             modelBuilder.Entity("BoardGamePlanner.Data.Models.Venue", b =>
                 {
                     b.Property<int>("Id")
@@ -534,6 +572,25 @@ namespace BoardGamePlanner.Data.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("BoardGamePlanner.Data.Models.GameReview", b =>
+                {
+                    b.HasOne("BoardGamePlanner.Data.Models.Game", "Game")
+                        .WithMany("Reviews")
+                        .HasForeignKey("GameId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityUser", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Game");
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
                 {
                     b.HasOne("Microsoft.AspNetCore.Identity.IdentityRole", null)
@@ -588,6 +645,8 @@ namespace BoardGamePlanner.Data.Migrations
             modelBuilder.Entity("BoardGamePlanner.Data.Models.Game", b =>
                 {
                     b.Navigation("GameNightGames");
+
+                    b.Navigation("Reviews");
                 });
 
             modelBuilder.Entity("BoardGamePlanner.Data.Models.GameNight", b =>

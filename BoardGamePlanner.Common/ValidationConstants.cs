@@ -32,6 +32,12 @@
             public const int MaxGuestsMin = 2;
             public const int MaxGuestsMax = 50;
         }
+        public static class GameReview
+        {
+            public const int RatingMin = 1;
+            public const int RatingMax = 5;
+            public const int CommentMaxLength = 500;
+        }
     }
     public enum Complexity
     {

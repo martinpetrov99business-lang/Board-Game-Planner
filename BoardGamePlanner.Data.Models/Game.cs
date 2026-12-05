@@ -31,6 +31,9 @@ namespace BoardGamePlanner.Data.Models
         public virtual IdentityUser? Creator { get; set; }
         public virtual ICollection<GameNightGame> GameNightGames { get; set; } = new List<GameNightGame>();
 
+        public ICollection<GameReview> Reviews { get; set; }
+    = new List<GameReview>();
+
 
 
     }
