@@ -203,6 +203,13 @@ namespace BoardGamePlanner.Services.Core
             {
                 return false;
             }
+            int signedUpCount = await dbContext.GameNightSignups
+        .CountAsync(s => s.GameNightId == model.Id);
+
+            if (model.MaxGuests < signedUpCount)
+            {
+                return false;
+            }
 
             gameNight.Title = model.Title;
             gameNight.Date = model.Date;
@@ -225,9 +232,16 @@ namespace BoardGamePlanner.Services.Core
                 });
             }
 
-            await dbContext.SaveChangesAsync();
+            try
+            {
+                await dbContext.SaveChangesAsync();
 
-            return true;
+                return true;
+            }
+            catch (DbUpdateConcurrencyException)
+            {
+                return false;
+            }
         }
 
         public async Task<bool> DeleteAsync(int id)
@@ -317,9 +331,21 @@ namespace BoardGamePlanner.Services.Core
             };
 
             await dbContext.GameNightSignups.AddAsync(signup);
-            await dbContext.SaveChangesAsync();
 
-            return true;
+            dbContext.Entry(gameNight)
+                .Property(g => g.MaxGuests)
+                .IsModified = true;
+
+            try
+            {
+                await dbContext.SaveChangesAsync();
+
+                return true;
+            }
+            catch (DbUpdateConcurrencyException)
+            {
+                return false;
+            }
         }
 
         public async Task<bool> LeaveAsync(int gameNightId, string userId)

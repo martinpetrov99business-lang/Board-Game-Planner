@@ -156,7 +156,10 @@ namespace Board_Game_Planner.Controllers
 
             if (!updated)
             {
-                return NotFound();
+                TempData["Error"] =
+                    "Could not update the game night. Please try again.";
+
+                return RedirectToAction(nameof(Edit), new { id = model.Id });
             }
 
             return RedirectToAction(nameof(Details), new { id = model.Id });
@@ -226,7 +229,7 @@ namespace Board_Game_Planner.Controllers
             }
             else
             {
-                TempData["Error"] = "Could not join: the night is full, already started, or you already joined.";
+                TempData["Error"] = "Could not join, the game night may be full. Please try again.";
             }
 
             if (fromList)

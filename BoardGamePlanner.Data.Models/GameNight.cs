@@ -24,6 +24,9 @@ namespace BoardGamePlanner.Data.Models
         [Required]
         public string CreatorId { get; set; } = null!;
 
+        [Timestamp]
+        public byte[] RowVersion { get; set; } = Array.Empty<byte>();
+
         [ForeignKey(nameof(CreatorId))]
         public virtual IdentityUser Creator { get; set; } = null!;
 
