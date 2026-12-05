@@ -81,6 +81,24 @@ namespace BoardGamePlanner.Data
                    .HasForeignKey(g => g.CreatorId)
                    .OnDelete(DeleteBehavior.Restrict);
 
+            builder.Entity<Game>()
+                    .HasIndex(g => g.Title)
+                    .IsUnique();
+
+            builder.Entity<Game>()
+                    .ToTable(t => t.HasCheckConstraint(
+                    "CK_Game_PlayerRange",
+                    "[MinPlayers] <= [MaxPlayers]"));
+
+            builder.Entity<Venue>()
+                    .HasIndex(v => v.Name)
+                    .IsUnique();
+
+            builder.Entity<Venue>()
+                    .ToTable(t => t.HasCheckConstraint(
+                    "CK_Venue_Capacity",
+                    "[Capacity] > 0"));
+
             builder.Entity<GameReview>(e =>
             {
                 e.HasIndex(r => new { r.GameId, r.UserId })

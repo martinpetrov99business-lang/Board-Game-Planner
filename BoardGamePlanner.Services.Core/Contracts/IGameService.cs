@@ -19,5 +19,7 @@ namespace BoardGamePlanner.Services.Core.Contracts
         Task<bool> UpdateAsync(GameFormViewModel model);
 
         Task<bool> DeleteAsync(int id);
+
+        Task<bool> TitleExistsAsync(string title, int id);
     }
 }

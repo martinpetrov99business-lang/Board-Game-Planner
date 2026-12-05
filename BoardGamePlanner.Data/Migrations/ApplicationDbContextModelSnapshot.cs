@@ -62,7 +62,13 @@ namespace BoardGamePlanner.Data.Migrations
 
                     b.HasIndex("CreatorId");
 
-                    b.ToTable("Games");
+                    b.HasIndex("Title")
+                        .IsUnique();
+
+                    b.ToTable("Games", t =>
+                        {
+                            t.HasCheckConstraint("CK_Game_PlayerRange", "[MinPlayers] <= [MaxPlayers]");
+                        });
 
                     b.HasData(
                         new
@@ -270,7 +276,13 @@ namespace BoardGamePlanner.Data.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Venues");
+                    b.HasIndex("Name")
+                        .IsUnique();
+
+                    b.ToTable("Venues", t =>
+                        {
+                            t.HasCheckConstraint("CK_Venue_Capacity", "[Capacity] > 0");
+                        });
 
                     b.HasData(
                         new

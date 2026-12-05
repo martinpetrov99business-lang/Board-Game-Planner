@@ -7,10 +7,13 @@ namespace Board_Game_Planner.Areas.Admin.Controllers
     public class GamesController : BaseAdminController
     {
         private readonly IAdminGameService adminGameService;
-
-        public GamesController(IAdminGameService adminGameService)
+        private readonly IGameService gameService;
+        public GamesController(
+        IAdminGameService adminGameService,
+        IGameService gameService)
         {
             this.adminGameService = adminGameService;
+            this.gameService = gameService;
         }
 
         [HttpGet]
@@ -39,6 +42,14 @@ namespace Board_Game_Planner.Areas.Admin.Controllers
         {
             if (!ModelState.IsValid)
             {
+                return View(model);
+            }
+
+            if (await gameService.TitleExistsAsync(model.Title, model.Id))
+            {
+                ModelState.AddModelError(nameof(model.Title),
+                    "A game with this title already exists.");
+
                 return View(model);
             }
 

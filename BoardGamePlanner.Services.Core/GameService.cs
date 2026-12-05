@@ -189,5 +189,11 @@ namespace BoardGamePlanner.Services.Core
             return await dbContext.GameNightGames
                 .AnyAsync(x => x.GameId == gameId);
         }
+
+        public async Task<bool> TitleExistsAsync(string title, int id)
+        {
+            return await dbContext.Games
+                .AnyAsync(g => g.Title == title && g.Id != id);
+        }
     }
 }

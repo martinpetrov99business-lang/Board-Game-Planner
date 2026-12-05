@@ -78,6 +78,14 @@ namespace Board_Game_Planner.Controllers
                 return Challenge();
             }
 
+            if (await gameService.TitleExistsAsync(model.Title, 0))
+            {
+                ModelState.AddModelError(nameof(model.Title),
+                    "A game with this title already exists.");
+
+                return View(model);
+            }
+
             int id = await gameService.CreateAsync(model, userId);
 
             return RedirectToAction(nameof(Details), new { id });
@@ -116,6 +124,14 @@ namespace Board_Game_Planner.Controllers
 
             if (!ModelState.IsValid)
             {
+                return View(model);
+            }
+
+            if (await gameService.TitleExistsAsync(model.Title, model.Id))
+            {
+                ModelState.AddModelError(nameof(model.Title),
+                    "A game with this title already exists.");
+
                 return View(model);
             }
 
