@@ -16,6 +16,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\Board Game Planner\Board Game Planner.csproj" />
     <ProjectReference Include="..\BoardGamePlanner.Data.Models\BoardGamePlanner.Data.Models.csproj" />
     <ProjectReference Include="..\BoardGamePlanner.Data\BoardGamePlanner.Data.csproj" />
     <ProjectReference Include="..\BoardGamePlanner.Services.Core\BoardGamePlanner.Services.Core.csproj" />

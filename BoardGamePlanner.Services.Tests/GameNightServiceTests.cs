@@ -374,5 +374,59 @@ namespace BoardGamePlanner.Services.Tests
             Assert.NotEmpty(result.Items);
         }
 
+        // Tests whether a user can successfully join an upcoming game night with available spots.
+        [Fact]
+        public async Task JoinAsync_ShouldAllowUserToJoinGameNight()
+        {
+            using ApplicationDbContext dbContext = CreateDbContext();
+
+            GameNightService service = new GameNightService(dbContext);
+
+            IdentityUser creator = new IdentityUser
+            {
+                Id = Guid.NewGuid().ToString(),
+                UserName = "creator"
+            };
+
+            IdentityUser guest = new IdentityUser
+            {
+                Id = Guid.NewGuid().ToString(),
+                UserName = "guest"
+            };
+
+            Venue venue = new Venue
+            {
+                Name = "Board Game Club",
+                Address = "15 Test Street",
+                Capacity = 20
+            };
+
+            await dbContext.Users.AddRangeAsync(creator, guest);
+            await dbContext.Venues.AddAsync(venue);
+            await dbContext.SaveChangesAsync();
+
+            GameNight gameNight = new GameNight
+            {
+                Title = "Catan Night",
+                Date = DateTime.Now.AddDays(1),
+                MaxGuests = 10,
+                VenueId = venue.Id,
+                CreatorId = creator.Id
+            };
+
+            await dbContext.GameNights.AddAsync(gameNight);
+            await dbContext.SaveChangesAsync();
+
+            bool result = await service.JoinAsync(gameNight.Id, guest.Id);
+
+            Assert.True(result);
+
+            GameNightSignup signup =
+                await dbContext.GameNightSignups.SingleAsync();
+
+            Assert.Equal(gameNight.Id, signup.GameNightId);
+            Assert.Equal(guest.Id, signup.UserId);
+        }
+
     }
 }
