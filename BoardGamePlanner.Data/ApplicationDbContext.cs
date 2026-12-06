@@ -34,35 +34,35 @@ namespace BoardGamePlanner.Data
             builder.Entity<GameNightSignup>()
                 .HasKey(x => new { x.GameNightId, x.UserId });
 
-            
+
             builder.Entity<GameNight>()
                 .HasOne(x => x.Venue)
                 .WithMany(x => x.GameNights)
                 .HasForeignKey(x => x.VenueId)
                 .OnDelete(DeleteBehavior.Restrict);
 
-            
+
             builder.Entity<GameNightGame>()
                 .HasOne(x => x.GameNight)
                 .WithMany(x => x.GameNightGames)
                 .HasForeignKey(x => x.GameNightId)
                 .OnDelete(DeleteBehavior.Cascade);
 
-            
+
             builder.Entity<GameNightGame>()
                 .HasOne(x => x.Game)
                 .WithMany(x => x.GameNightGames)
                 .HasForeignKey(x => x.GameId)
                 .OnDelete(DeleteBehavior.Restrict);
 
-            
+
             builder.Entity<GameNightSignup>()
                 .HasOne(x => x.GameNight)
                 .WithMany(x => x.Signups)
                 .HasForeignKey(x => x.GameNightId)
                 .OnDelete(DeleteBehavior.Cascade);
 
-            
+
             builder.Entity<GameNightSignup>()
                 .HasOne(x => x.User)
                 .WithMany()

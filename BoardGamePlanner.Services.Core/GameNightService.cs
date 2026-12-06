@@ -1,10 +1,10 @@
-﻿using BoardGamePlanner.Data;
+﻿using BoardGamePlanner.Common;
+using BoardGamePlanner.Data;
 using BoardGamePlanner.Data.Models;
 using BoardGamePlanner.Services.Core.Contracts;
 using BoardGamePlanner.ViewModels.GameNights;
-using Microsoft.EntityFrameworkCore;
-using BoardGamePlanner.Common;
 using BoardGamePlanner.ViewModels.Shared;
+using Microsoft.EntityFrameworkCore;
 
 
 namespace BoardGamePlanner.Services.Core
@@ -107,17 +107,17 @@ namespace BoardGamePlanner.Services.Core
                     VenueAddress = g.Venue.Address,
                     MaxGuests = g.MaxGuests,
                     Notes = g.Notes,
-                     SignedUpCount = g.Signups.Count,
+                    SignedUpCount = g.Signups.Count,
                     IsJoined = userId != null &&
                g.Signups.Any(s => s.UserId == userId),
                     IsCreator = userId != null && g.CreatorId == userId,
 
                     Games = g.GameNightGames
                 .Select(x => new GameOptionViewModel
-                 {
-                      Id = x.Game.Id,
-                      Title = x.Game.Title
-                 })
+                {
+                    Id = x.Game.Id,
+                    Title = x.Game.Title
+                })
                 .ToList()
                 })
                 .FirstOrDefaultAsync();
@@ -368,7 +368,7 @@ namespace BoardGamePlanner.Services.Core
             return await dbContext.GameNightSignups.CountAsync(s => s.GameNightId == gameNightId);
         }
 
-        
+
         public async Task<bool> IsCreatorAsync(int gameNightId, string userId)
         {
             return await dbContext.GameNights.AnyAsync(g => g.Id == gameNightId && g.CreatorId == userId);

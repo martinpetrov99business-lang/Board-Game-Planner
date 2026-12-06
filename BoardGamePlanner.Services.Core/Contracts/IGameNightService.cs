@@ -1,5 +1,5 @@
-﻿using BoardGamePlanner.ViewModels.Shared;
-using BoardGamePlanner.ViewModels.GameNights;
+﻿using BoardGamePlanner.ViewModels.GameNights;
+using BoardGamePlanner.ViewModels.Shared;
 
 namespace BoardGamePlanner.Services.Core.Contracts
 {

@@ -1,7 +1,7 @@
-﻿using Microsoft.AspNetCore.Identity;
-using System.ComponentModel.DataAnnotations.Schema;
-using BoardGamePlanner.Common;
+﻿using BoardGamePlanner.Common;
+using Microsoft.AspNetCore.Identity;
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 using static BoardGamePlanner.Common.ValidationConstants.Game;
 
 namespace BoardGamePlanner.Data.Models

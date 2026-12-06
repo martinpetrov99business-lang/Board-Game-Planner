@@ -1,9 +1,9 @@
-﻿using BoardGamePlanner.ViewModels.Shared;
-using BoardGamePlanner.Common;
+﻿using BoardGamePlanner.Common;
 using BoardGamePlanner.Data;
 using BoardGamePlanner.Data.Models;
 using BoardGamePlanner.Services.Core.Contracts;
 using BoardGamePlanner.ViewModels.Games;
+using BoardGamePlanner.ViewModels.Shared;
 using Microsoft.EntityFrameworkCore;
 
 namespace BoardGamePlanner.Services.Core

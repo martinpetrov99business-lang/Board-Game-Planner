@@ -4,14 +4,13 @@ using BoardGamePlanner.Services.Core;
 using BoardGamePlanner.ViewModels.Reviews;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using Xunit;
 
 namespace BoardGamePlanner.Services.Tests
 {
     public class ReviewServiceTests
     {
 
-       
+
         private ApplicationDbContext CreateDbContext()
         {
             DbContextOptions<ApplicationDbContext> options =
@@ -260,6 +259,6 @@ namespace BoardGamePlanner.Services.Tests
             Assert.Equal(1, await dbContext.GameReviews.CountAsync());
         }
 
-       
+
     }
 }

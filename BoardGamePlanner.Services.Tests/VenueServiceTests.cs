@@ -1,16 +1,15 @@
 ﻿using BoardGamePlanner.Data;
-using BoardGamePlanner.Services.Core;
 using BoardGamePlanner.Data.Models;
+using BoardGamePlanner.Services.Core;
 using BoardGamePlanner.ViewModels.Venues;
-using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Identity;
-using Xunit;
+using Microsoft.EntityFrameworkCore;
 
 namespace BoardGamePlanner.Services.Tests
 {
     public class VenueServiceTests
     {
-        
+
         private ApplicationDbContext CreateDbContext()
         {
             DbContextOptions<ApplicationDbContext> options =

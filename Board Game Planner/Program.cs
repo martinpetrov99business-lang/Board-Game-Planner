@@ -4,11 +4,11 @@ namespace Board_Game_Planner
 {
     using BoardGamePlanner.Data;
     using BoardGamePlanner.Data.Seeding;
-    using Microsoft.AspNetCore.Identity;
-    using Microsoft.EntityFrameworkCore;
     using BoardGamePlanner.Services.Core;
     using BoardGamePlanner.Services.Core.Contracts;
+    using Microsoft.AspNetCore.Identity;
     using Microsoft.AspNetCore.Mvc;
+    using Microsoft.EntityFrameworkCore;
 
     public class Program
     {
@@ -16,7 +16,7 @@ namespace Board_Game_Planner
         {
             WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
 
-            
+
             string connectionString = builder.Configuration.GetConnectionString("DefaultConnection") ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
             builder.Services.AddDbContext<ApplicationDbContext>(options =>
                 options.UseSqlServer(connectionString));
@@ -25,7 +25,7 @@ namespace Board_Game_Planner
             builder.Services.AddDefaultIdentity<IdentityUser>(options => options.SignIn.RequireConfirmedAccount = false)
                 .AddRoles<IdentityRole>()
                 .AddEntityFrameworkStores<ApplicationDbContext>();
-            builder.Services.AddControllersWithViews(options =>{ options.Filters.Add(new AutoValidateAntiforgeryTokenAttribute());});
+            builder.Services.AddControllersWithViews(options => { options.Filters.Add(new AutoValidateAntiforgeryTokenAttribute()); });
             builder.Services.AddScoped<IGameNightService, GameNightService>();
             builder.Services.AddScoped<IGameService, GameService>();
             builder.Services.AddScoped<IVenueService, VenueService>();

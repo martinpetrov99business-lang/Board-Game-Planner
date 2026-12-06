@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace BoardGamePlanner.ViewModels.GameNights
+﻿namespace BoardGamePlanner.ViewModels.GameNights
 {
     public class GameNightIndexViewModel
     {

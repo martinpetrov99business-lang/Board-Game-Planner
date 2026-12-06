@@ -1,5 +1,5 @@
-﻿using BoardGamePlanner.ViewModels.Reviews;
-using BoardGamePlanner.Common;
+﻿using BoardGamePlanner.Common;
+using BoardGamePlanner.ViewModels.Reviews;
 
 
 namespace BoardGamePlanner.ViewModels.Games

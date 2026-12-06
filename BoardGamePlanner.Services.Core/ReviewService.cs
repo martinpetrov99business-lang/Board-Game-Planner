@@ -3,8 +3,8 @@ using BoardGamePlanner.Data.Models;
 using BoardGamePlanner.Services.Core.Contracts;
 using BoardGamePlanner.ViewModels.Reviews;
 using Microsoft.Data.SqlClient;
-using static BoardGamePlanner.Common.ValidationConstants.GameReview;
 using Microsoft.EntityFrameworkCore;
+using static BoardGamePlanner.Common.ValidationConstants.GameReview;
 
 namespace BoardGamePlanner.Services.Core
 {

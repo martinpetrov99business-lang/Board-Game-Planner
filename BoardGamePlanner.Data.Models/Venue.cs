@@ -1,5 +1,4 @@
-﻿using BoardGamePlanner.Common;
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 using static BoardGamePlanner.Common.ValidationConstants.Venue;
 
 namespace BoardGamePlanner.Data.Models
@@ -8,12 +7,12 @@ namespace BoardGamePlanner.Data.Models
     {
         [Key]
         public int Id { get; set; }
-        [Required,StringLength(NameMaxLength,MinimumLength = NameMinLength)]
+        [Required, StringLength(NameMaxLength, MinimumLength = NameMinLength)]
         public string Name { get; set; } = null!;
-       
-        [Required,StringLength(AddressMaxLength,MinimumLength = AddressMinLength)]
+
+        [Required, StringLength(AddressMaxLength, MinimumLength = AddressMinLength)]
         public string Address { get; set; } = null!;
-        [Range(CapacityMin,CapacityMax)]
+        [Range(CapacityMin, CapacityMax)]
         public int Capacity { get; set; }
 
         public virtual ICollection<GameNight> GameNights { get; set; } = new List<GameNight>();

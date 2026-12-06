@@ -1,18 +1,17 @@
-﻿using BoardGamePlanner.Data;
+﻿using BoardGamePlanner.Common;
+using BoardGamePlanner.Data;
 using BoardGamePlanner.Data.Models;
 using BoardGamePlanner.Services.Core;
-using BoardGamePlanner.Common;
-using Microsoft.AspNetCore.Identity;
-using Microsoft.EntityFrameworkCore;
 using BoardGamePlanner.ViewModels.GameNights;
 using BoardGamePlanner.ViewModels.Shared;
-using Xunit;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 
 namespace BoardGamePlanner.Services.Tests
 {
     public class GameNightServiceTests
     {
-       
+
         private ApplicationDbContext CreateDbContext()
         {
             DbContextOptions<ApplicationDbContext> options =

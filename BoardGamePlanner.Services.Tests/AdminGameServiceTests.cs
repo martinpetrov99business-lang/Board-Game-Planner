@@ -6,13 +6,12 @@ using BoardGamePlanner.ViewModels.Games;
 using BoardGamePlanner.ViewModels.Shared;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using Xunit;
 
 namespace BoardGamePlanner.Services.Tests
 {
     public class AdminGameServiceTests
     {
-       
+
         private ApplicationDbContext CreateDbContext()
         {
             DbContextOptions<ApplicationDbContext> options =

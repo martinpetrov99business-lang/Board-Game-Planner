@@ -361,5 +361,7 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
-/Board Game Planner.slnx
+
 *.zip
+# Generated code coverage reports
+coveragereport/

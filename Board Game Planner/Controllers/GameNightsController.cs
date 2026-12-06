@@ -51,7 +51,7 @@ namespace Board_Game_Planner.Controllers
             return View(model);
         }
 
-       
+
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(GameNightFormViewModel model)

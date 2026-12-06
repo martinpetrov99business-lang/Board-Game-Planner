@@ -1,7 +1,7 @@
 ﻿using BoardGamePlanner.Common;
 using Microsoft.AspNetCore.Identity;
-using Microsoft.Extensions.Configuration;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
 
 namespace BoardGamePlanner.Data.Seeding
 {

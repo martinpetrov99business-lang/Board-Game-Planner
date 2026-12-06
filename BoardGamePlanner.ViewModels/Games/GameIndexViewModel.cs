@@ -19,6 +19,6 @@ namespace BoardGamePlanner.ViewModels.Games
 
         public Complexity Complexity { get; set; }
 
-        
+
     }
 }

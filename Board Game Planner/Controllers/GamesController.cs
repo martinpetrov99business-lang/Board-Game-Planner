@@ -1,7 +1,7 @@
-﻿using BoardGamePlanner.Services.Core.Contracts;
+﻿using BoardGamePlanner.Common;
+using BoardGamePlanner.Services.Core.Contracts;
 using BoardGamePlanner.ViewModels.Games;
 using Microsoft.AspNetCore.Authorization;
-using BoardGamePlanner.Common;
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
 

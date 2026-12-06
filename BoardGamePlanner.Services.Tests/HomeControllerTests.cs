@@ -2,7 +2,6 @@
 using BoardGamePlanner.ViewModels.Shared;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using Xunit;
 
 namespace BoardGamePlanner.Services.Tests
 {

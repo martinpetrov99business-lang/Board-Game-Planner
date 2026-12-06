@@ -1,7 +1,7 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using Microsoft.AspNetCore.Identity;
+using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using static BoardGamePlanner.Common.ValidationConstants.GameNight;
-using Microsoft.AspNetCore.Identity;
 namespace BoardGamePlanner.Data.Models
 {
     public class GameNight
@@ -32,7 +32,7 @@ namespace BoardGamePlanner.Data.Models
 
         public virtual ICollection<GameNightGame> GameNightGames { get; set; } = new List<GameNightGame>();
 
-        public virtual ICollection<GameNightSignup> Signups { get; set; }= new List<GameNightSignup>();
+        public virtual ICollection<GameNightSignup> Signups { get; set; } = new List<GameNightSignup>();
 
 
 
