@@ -94,18 +94,18 @@ namespace Board_Game_Planner.Controllers
         [HttpGet]
         public async Task<IActionResult> Edit(int id)
         {
+            GameFormViewModel? model = await gameService.GetFormAsync(id);
+
+            if (model == null)
+            {
+                return NotFound();
+            }
+
             string? userId = GetUserId();
 
             if (userId == null || !await gameService.IsCreatorAsync(id, userId))
             {
                 return Forbid();
-            }
-
-            var model = await gameService.GetFormAsync(id);
-
-            if (model == null)
-            {
-                return NotFound();
             }
 
             return View(model);
@@ -115,6 +115,10 @@ namespace Board_Game_Planner.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(GameFormViewModel model)
         {
+            if (await gameService.GetFormAsync(model.Id) == null)
+            {
+                return NotFound();
+            }
             string? userId = GetUserId();
 
             if (userId == null || !await gameService.IsCreatorAsync(model.Id, userId))
@@ -150,16 +154,16 @@ namespace Board_Game_Planner.Controllers
         {
             string? userId = GetUserId();
 
-            if (userId == null || !await gameService.IsCreatorAsync(id, userId))
-            {
-                return Forbid();
-            }
-
-            var model = await gameService.GetDetailsAsync(id, userId);
+            GameDetailsViewModel? model = await gameService.GetDetailsAsync(id, userId);
 
             if (model == null)
             {
                 return NotFound();
+            }
+
+            if (userId == null || !await gameService.IsCreatorAsync(id, userId))
+            {
+                return Forbid();
             }
 
             return View(model);
@@ -170,6 +174,10 @@ namespace Board_Game_Planner.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
+            if (await gameService.GetFormAsync(id) == null)
+            {
+                return NotFound();
+            }
             string? userId = GetUserId();
 
             if (userId == null || !await gameService.IsCreatorAsync(id, userId))

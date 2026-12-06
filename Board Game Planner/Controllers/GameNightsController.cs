@@ -94,28 +94,33 @@ namespace Board_Game_Planner.Controllers
         [HttpGet]
         public async Task<IActionResult> Edit(int id)
         {
-            string? userId = GetUserId();
-
-            if (userId == null || !await gameNightService.IsCreatorAsync(id, userId))
-            {
-                return Forbid();
-            }
-            var model = await gameNightService.GetEditModelAsync(id);
+            GameNightFormViewModel? model = await gameNightService.GetEditModelAsync(id);
 
             if (model == null)
             {
                 return NotFound();
             }
 
+            string? userId = GetUserId();
+
+            if (userId == null || !await gameNightService.IsCreatorAsync(id, userId))
+            {
+                return Forbid();
+            }
+
             return View(model);
         }
 
-     
+
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(GameNightFormViewModel model)
 
         {
+            if (await gameNightService.GetDetailsAsync(model.Id, null) == null)
+            {
+                return NotFound();
+            }
             string? userId = GetUserId();
 
             if (userId == null || !await gameNightService.IsCreatorAsync(model.Id, userId))
@@ -169,6 +174,13 @@ namespace Board_Game_Planner.Controllers
         [HttpGet]
         public async Task<IActionResult> Delete(int id)
         {
+            GameNightDetailsViewModel? model = await gameNightService.GetDetailsAsync(id, null);
+
+            if (model == null)
+            {
+                return NotFound();
+            }
+
             string? userId = GetUserId();
 
             if (userId == null || !await gameNightService.IsCreatorAsync(id, userId))
@@ -176,22 +188,19 @@ namespace Board_Game_Planner.Controllers
                 return Forbid();
             }
 
-            var model = await gameNightService.GetDetailsAsync(id, null);
-
-            if (model == null)
-            {
-                return NotFound();
-            }
-
             return View(model);
         }
 
-       
+
         [HttpPost]
         [ActionName("Delete")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
+            if (await gameNightService.GetDetailsAsync(id, null) == null)
+            {
+                return NotFound();
+            }
             string? userId = GetUserId();
 
             if (userId == null || !await gameNightService.IsCreatorAsync(id, userId))

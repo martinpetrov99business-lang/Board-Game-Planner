@@ -71,6 +71,10 @@ namespace Board_Game_Planner.Areas.Admin.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(VenueFormViewModel model)
         {
+            if (await venueService.GetFormAsync(model.Id) == null)
+            {
+                return NotFound();
+            }
             if (!ModelState.IsValid)
             {
                 return View(model);
@@ -132,6 +136,10 @@ namespace Board_Game_Planner.Areas.Admin.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
+            if (await venueService.GetFormAsync(id) == null)
+            {
+                return NotFound();
+            }
             bool deleted = await venueService.DeleteAsync(id);
 
             if (!deleted)

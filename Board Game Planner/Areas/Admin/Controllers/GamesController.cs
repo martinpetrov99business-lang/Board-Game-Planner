@@ -40,6 +40,10 @@ namespace Board_Game_Planner.Areas.Admin.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(GameFormViewModel model)
         {
+            if (await adminGameService.GetFormAsync(model.Id) == null)
+            {
+                return NotFound();
+            }
             if (!ModelState.IsValid)
             {
                 return View(model);
@@ -93,6 +97,10 @@ namespace Board_Game_Planner.Areas.Admin.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
+            if (await adminGameService.GetFormAsync(id) == null)
+            {
+                return NotFound();
+            }
             if (await adminGameService.IsInUseAsync(id))
             {
                 TempData["Error"] =

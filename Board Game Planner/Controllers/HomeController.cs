@@ -1,6 +1,7 @@
 using BoardGamePlanner.ViewModels.Shared;
 using Microsoft.AspNetCore.Mvc;
 using System.Diagnostics;
+using Microsoft.AspNetCore.Authorization;
 
 namespace Board_Game_Planner.Controllers
 {
@@ -15,11 +16,32 @@ namespace Board_Game_Planner.Controllers
         {
             return View();
         }
+        
 
+        [AllowAnonymous]
         [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
         public IActionResult Error()
         {
-            return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
+            return View("ServerError", new ErrorViewModel
+            {
+                RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier
+            });
         }
+
+        [AllowAnonymous]
+        [Route("Home/StatusCode")]
+        [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
+        public IActionResult StatusCode(int code)
+        {
+            return code switch
+            {
+                404 => View("NotFound"),
+                _ => View("Error", new ErrorViewModel
+                {
+                    RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier
+                })
+            };
+        }
+
     }
 }
