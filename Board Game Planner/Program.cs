@@ -8,6 +8,7 @@ namespace Board_Game_Planner
     using Microsoft.EntityFrameworkCore;
     using BoardGamePlanner.Services.Core;
     using BoardGamePlanner.Services.Core.Contracts;
+    using Microsoft.AspNetCore.Mvc;
 
     public class Program
     {
@@ -24,7 +25,7 @@ namespace Board_Game_Planner
             builder.Services.AddDefaultIdentity<IdentityUser>(options => options.SignIn.RequireConfirmedAccount = false)
                 .AddRoles<IdentityRole>()
                 .AddEntityFrameworkStores<ApplicationDbContext>();
-            builder.Services.AddControllersWithViews();
+            builder.Services.AddControllersWithViews(options =>{ options.Filters.Add(new AutoValidateAntiforgeryTokenAttribute());});
             builder.Services.AddScoped<IGameNightService, GameNightService>();
             builder.Services.AddScoped<IGameService, GameService>();
             builder.Services.AddScoped<IVenueService, VenueService>();

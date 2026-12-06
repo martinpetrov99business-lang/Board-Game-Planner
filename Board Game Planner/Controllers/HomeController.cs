@@ -16,8 +16,8 @@ namespace Board_Game_Planner.Controllers
         {
             return View();
         }
-        
 
+        [IgnoreAntiforgeryToken]
         [AllowAnonymous]
         [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
         public IActionResult Error()
@@ -28,6 +28,7 @@ namespace Board_Game_Planner.Controllers
             });
         }
 
+        [IgnoreAntiforgeryToken]
         [AllowAnonymous]
         [Route("Home/StatusCode")]
         [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
