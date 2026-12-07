@@ -34,6 +34,8 @@ namespace Board_Game_Planner
             builder.Services.AddScoped<IAdminGameNightService, AdminGameNightService>();
             builder.Services.AddScoped<IAdminUserService, AdminUserService>();
             builder.Services.AddScoped<IIdentitySeeder, IdentitySeeder>();
+            builder.Services.AddScoped<IGameSeeder, GameSeeder>();
+            builder.Services.AddScoped<IGameNightSeeder, GameNightSeeder>();
             builder.Services.AddScoped<IReviewService, ReviewService>();
             builder.Services.AddScoped<IProfileService, ProfileService>();
 
@@ -52,6 +54,13 @@ namespace Board_Game_Planner
                 await identitySeeder.SeedRolesAsync();
                 await identitySeeder.SeedAdminUserAsync();
                 await identitySeeder.SeedUserRolesAsync();
+                IGameSeeder gameSeeder = scope.ServiceProvider.GetRequiredService<IGameSeeder>();
+
+                await gameSeeder.SeedGameCreatorsAsync();
+
+                IGameNightSeeder gameNightSeeder = scope.ServiceProvider.GetRequiredService<IGameNightSeeder>();
+
+                await gameNightSeeder.SeedGameNightsAsync();
             }
 
 
