@@ -199,8 +199,8 @@ dotnet test
 
 ### Administrator Dashboard
 
-![Administrator Dashboard](Screenshots/dashboard.png)
+https://github.com/martinpetrov99business-lang/Board-Game-Planner/blob/master/Screenshots/Screenshot%20-%20Dashboard.png?raw=true
 
 ### Error 500 Page
 
-![Error 500 Page](Screenshots/error-500.png)
+https://github.com/martinpetrov99business-lang/Board-Game-Planner/blob/master/Screenshots/Screenshot%20-%20Error%20500.png?raw=true
