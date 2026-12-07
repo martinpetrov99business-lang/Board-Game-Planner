@@ -1,6 +1,54 @@
 ﻿@{
     ViewData["Title"] = "Home";
 }
+<style>
+    body {
+        background-color: white;
+    }
+
+    footer {
+        background-color: #ffffff;
+    }
+
+    .steps-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 25px;
+        margin: 40px 0;
+    }
+
+    .step-ellipse {
+        width: 340px;
+        max-width: 100%;
+        height: 160px;
+        background-color: #e3f2fd;
+        border-radius: 50%;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 25px 45px;
+    }
+
+        .step-ellipse h4 {
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .step-ellipse p {
+            margin-bottom: 0;
+        }
+
+    @@media (max-width: 768px) {
+        .steps-container {
+            flex-direction: column;
+        }
+    }
+</style>
 
 <div class="text-center py-5">
     <h1 class="display-4">Board Game Planner</h1>
@@ -10,16 +58,18 @@
     <a asp-controller="Games" asp-action="Index" class="btn btn-outline-primary btn-lg">Browse Games</a>
 </div>
 
-<div class="row text-center mt-4">
-    <div class="col-md-4 mb-3">
+<div class="steps-container">
+    <div class="step-ellipse">
         <h4>Plan</h4>
         <p>Pick a date, a venue and the games you want to play.</p>
     </div>
-    <div class="col-md-4 mb-3">
+
+    <div class="step-ellipse">
         <h4>Invite</h4>
         <p>Friends join your night until every seat is taken.</p>
     </div>
-    <div class="col-md-4 mb-3">
+
+    <div class="step-ellipse">
         <h4>Play</h4>
         <p>Show up, roll the dice and enjoy the game.</p>
     </div>
