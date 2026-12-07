@@ -75,6 +75,8 @@
     <p>No game nights found.</p>
 }
 
+<div id="ajax-message" class="mt-3" aria-live="polite"></div>
+
 <table class="table table-striped">
     <thead>
         <tr>
@@ -92,7 +94,11 @@
                 <td>@gameNight.Title</td>
                 <td>@gameNight.Date.ToString("g")</td>
                 <td>@gameNight.VenueName</td>
-                <td>@gameNight.SignedUpCount / @gameNight.MaxGuests</td>
+                <td>
+                    <span id="signed-up-count-@gameNight.Id">
+                        @gameNight.SignedUpCount
+                    </span> / @gameNight.MaxGuests
+                </td>
                 <td>
                     <a asp-action="Details"
                        asp-route-id="@gameNight.Id"
@@ -123,7 +129,10 @@
                                   asp-route-id="@gameNight.Id"
                                   asp-route-fromList="true"
                                   method="post"
-                                  class="d-inline">
+                                  class="d-inline js-signup-form"
+                                  data-count-id="signed-up-count-@gameNight.Id"
+                                  data-join-url="@Url.Action("Join", "GameNights", new { id = gameNight.Id, fromList = true })"
+                                  data-leave-url="@Url.Action("Leave", "GameNights", new { id = gameNight.Id, fromList = true })">
                                 <button type="submit" class="btn btn-sm btn-outline-danger">
                                     Leave
                                 </button>
@@ -136,7 +145,10 @@
                                   asp-route-id="@gameNight.Id"
                                   asp-route-fromList="true"
                                   method="post"
-                                  class="d-inline">
+                                  class="d-inline js-signup-form"
+                                  data-count-id="signed-up-count-@gameNight.Id"
+                                  data-join-url="@Url.Action("Join", "GameNights", new { id = gameNight.Id, fromList = true })"
+                                  data-leave-url="@Url.Action("Leave", "GameNights", new { id = gameNight.Id, fromList = true })">
                                 <button type="submit" class="btn btn-sm btn-success">
                                     Join
                                 </button>
@@ -178,3 +190,7 @@
 }
 
 <partial name="_Pager" model="pager" />
+
+@section Scripts {
+    <script src="~/js/signup.js" asp-append-version="true"></script>
+}

@@ -218,6 +218,10 @@ namespace Board_Game_Planner.Controllers
             return RedirectToAction(nameof(Index));
         }
         private string? GetUserId() => User.FindFirstValue(ClaimTypes.NameIdentifier);
+        private bool IsAjax()
+        {
+            return Request.Headers["X-Requested-With"] == "XMLHttpRequest";
+        }
 
         [HttpPost]
         [ValidateAntiForgeryToken]
@@ -231,6 +235,29 @@ namespace Board_Game_Planner.Controllers
             }
 
             bool joined = await gameNightService.JoinAsync(id, userId);
+
+            if (IsAjax())
+            {
+                GameNightDetailsViewModel? model =
+                    await gameNightService.GetDetailsAsync(id, userId);
+
+                if (model == null)
+                {
+                    return NotFound();
+                }
+
+                return Json(new
+                {
+                    success = joined,
+                    message = joined
+                        ? "You joined this game night."
+                        : "Could not join this game night. Please try again.",
+                    isJoined = model.IsJoined,
+                    signedUpCount = model.SignedUpCount,
+                    canJoin = model.Date > DateTime.Now &&
+                              model.SignedUpCount < model.MaxGuests
+                });
+            }
 
             if (joined)
             {
@@ -261,6 +288,29 @@ namespace Board_Game_Planner.Controllers
             }
 
             bool left = await gameNightService.LeaveAsync(id, userId);
+
+            if (IsAjax())
+            {
+                GameNightDetailsViewModel? model =
+                    await gameNightService.GetDetailsAsync(id, userId);
+
+                if (model == null)
+                {
+                    return NotFound();
+                }
+
+                return Json(new
+                {
+                    success = left,
+                    message = left
+                        ? "You left this game night."
+                        : "You are not signed up for this night.",
+                    isJoined = model.IsJoined,
+                    signedUpCount = model.SignedUpCount,
+                    canJoin = model.Date > DateTime.Now &&
+                              model.SignedUpCount < model.MaxGuests
+                });
+            }
 
             if (left)
             {

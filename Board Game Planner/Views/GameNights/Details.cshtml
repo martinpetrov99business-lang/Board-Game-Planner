@@ -21,7 +21,9 @@
         <dd class="col-sm-9">@Model.VenueAddress</dd>
 
         <dt class="col-sm-3">Guests</dt>
-        <dd class="col-sm-9">@Model.SignedUpCount / @Model.MaxGuests</dd>
+        <dd class="col-sm-9">
+            <span id="signed-up-count">@Model.SignedUpCount</span> / @Model.MaxGuests
+        </dd>
 
         <dt class="col-sm-3">Notes</dt>
         <dd class="col-sm-9">@(Model.Notes ?? "No notes provided.")</dd>
@@ -63,7 +65,9 @@ else if (Model.IsJoined)
     <form asp-action="Leave"
           asp-route-id="@Model.Id"
           method="post"
-          class="d-inline">
+          class="d-inline js-signup-form"
+          data-join-url="@Url.Action("Join", "GameNights", new { id = Model.Id })"
+          data-leave-url="@Url.Action("Leave", "GameNights", new { id = Model.Id })">
         <button type="submit" class="btn btn-danger">Leave</button>
     </form>
 }
@@ -72,7 +76,9 @@ else if (Model.Date > DateTime.Now && Model.SignedUpCount < Model.MaxGuests)
     <form asp-action="Join"
           asp-route-id="@Model.Id"
           method="post"
-          class="d-inline">
+          class="d-inline js-signup-form"
+          data-join-url="@Url.Action("Join", "GameNights", new { id = Model.Id })"
+          data-leave-url="@Url.Action("Leave", "GameNights", new { id = Model.Id })">
         <button type="submit" class="btn btn-success">Join</button>
     </form>
 }
@@ -98,4 +104,9 @@ else
        class="btn btn-danger">
         Delete
     </a>
+}
+
+<div id="ajax-message" class="mt-3" aria-live="polite"></div>
+@section Scripts {
+    <script src="~/js/signup.js" asp-append-version="true"></script>
 }
