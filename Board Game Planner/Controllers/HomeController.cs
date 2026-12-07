@@ -30,9 +30,9 @@ namespace Board_Game_Planner.Controllers
 
         [IgnoreAntiforgeryToken]
         [AllowAnonymous]
-        [Route("Home/StatusCode")]
+        [Route("Home/HandleStatusCode")]
         [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
-        public IActionResult StatusCode(int code)
+        public IActionResult HandleStatusCode(int code)
         {
             return code switch
             {

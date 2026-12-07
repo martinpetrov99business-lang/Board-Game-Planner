@@ -56,7 +56,7 @@ namespace Board_Game_Planner
 
             app.UseExceptionHandler("/Home/Error");
 
-            app.UseStatusCodePagesWithReExecute("/Home/StatusCode", "?code={0}");
+            app.UseStatusCodePagesWithReExecute("/Home/HandleStatusCode", "?code={0}");
 
             if (app.Environment.IsDevelopment())
             {

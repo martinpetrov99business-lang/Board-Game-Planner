@@ -13,7 +13,7 @@ namespace BoardGamePlanner.Services.Tests
         {
             HomeController controller = new HomeController();
 
-            IActionResult result = controller.StatusCode(404);
+            IActionResult result = controller.HandleStatusCode(404);
 
             ViewResult viewResult = Assert.IsType<ViewResult>(result);
 
