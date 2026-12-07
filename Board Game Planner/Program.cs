@@ -35,6 +35,7 @@ namespace Board_Game_Planner
             builder.Services.AddScoped<IAdminUserService, AdminUserService>();
             builder.Services.AddScoped<IIdentitySeeder, IdentitySeeder>();
             builder.Services.AddScoped<IReviewService, ReviewService>();
+            builder.Services.AddScoped<IProfileService, ProfileService>();
 
             WebApplication app = builder.Build();
 
